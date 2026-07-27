@@ -1,4 +1,4 @@
-# Gold Coast Gmail Test (Phase 1)
+# Mail to SOAR
 
 Automated ingestion of vendor-triaged security alerts from email into Google SecOps SOAR.
 
@@ -19,7 +19,7 @@ Automated ingestion of vendor-triaged security alerts from email into Google Sec
 
 ```bash
 # Clone the repo
-git clone <repo-url> && cd gold-coast
+git clone <repo-url> && cd mail-to-soar
 
 # Create your environment and config files
 cp .env.example .env
