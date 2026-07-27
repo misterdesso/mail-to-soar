@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+scripts/__pycache__/
+*.pyc
+*.egg-info/
+
+# Secrets
+*.env
+
+# IDE
+.venv/
+venv/
+*/venv/
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Resources
+reference/*
