@@ -1,0 +1,14 @@
+FQID: MOH.HQ.MAIN.PROJ001
+Severity: High
+Alert Title: Suspicious Outbound C2 Traffic
+
+Indicators of Compromise:
+- IP: 203.0.113.45
+- IP: 198.51.100.12
+- Domain: malware-c2.example.com
+- Domain: exfil-drop.example.net
+- URL: https://malware-c2.example.com/beacon/config.bin
+- Hash (SHA256): e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- Hash (MD5): d41d8cd98f00b204e9800998ecf8427e
+
+Description: Outbound traffic matching known C2 beacon pattern detected from internal host 10.0.1.55. Traffic destined for known malicious infrastructure. Immediate containment recommended.

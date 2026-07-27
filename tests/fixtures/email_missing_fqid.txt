@@ -1,0 +1,9 @@
+Severity: Medium
+Alert Title: Unusual DNS Query Volume
+
+Indicators of Compromise:
+- IP: 198.51.100.77
+- Domain: suspicious-dns.example.com
+- URL: https://suspicious-dns.example.com/exfil?data=encoded
+
+Description: Spike in DNS queries to uncommon TLD observed from internal subnet. No FQID provided by vendor in this alert.
