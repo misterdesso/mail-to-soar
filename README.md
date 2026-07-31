@@ -1,68 +1,67 @@
 # Mail to SOAR
 
-Automated ingestion of vendor-triaged security alerts from email into Google SecOps SOAR.
+Automatic ingestion of externally-triaged security alerts from a mailbox (Gmail) to Google SecOps SOAR.
 
-## What it does
+## Components
 
-1. **EmailV2 connector** polls a Gmail mailbox for vendor alert emails
-2. **Parser** extracts FQID, severity, and IoCs (IPs, domains, URLs, hashes) from the email body
-3. **Environment resolver** maps the FQID to the correct SOAR environment
-4. **Triggered playbook** updates the case, moves the email, saves attachments, triggers enrichment, and assigns to L1 SOC
-
-## Prerequisites
-
-- Python 3.11+
-- A Gmail account with IMAP enabled and a 16-digit App Password
-- Access to a Google SecOps SOAR dev instance with EmailV2 installed
-
-## Setup
-
-```bash
-# Clone the repo
-git clone <repo-url> && cd mail-to-soar
-
-# Create your environment and config files
-cp .env.example .env
-cp config/fqid_env_map.example.json config/fqid_env_map.json
-# Edit .env with your credentials
-# Edit fqid_env_map.json with your real FQID→environment mappings
-
-# Create virtual environment and install dependencies
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Run tests
-python -m pytest tests/ -v
-```
+1. **EmailV2 connector**: polls mailbox for new vendor alert emails
+2. **Parse Email action**: extracts FQID, severity, and IoCs from the email body
+3. **Resolve Environment action**: maps the FQID to the correct SOAR environment
+4. **M2S Email Triage playbook**: updates the case (name, tags, priority), marks the email as processed (label/folder), saves any attachments, writes a triage summary, routes to target environment, and assigns to a role
 
 ## Project Structure
 
 ```
-scripts/          Custom action scripts (parser, resolver)
-config/           Configuration files (FQID→environment mapping)
-tests/            Test suite and fixtures
-tests/fixtures/   Sample email bodies for testing
-playbooks/        SOAR playbook definitions (YAML)
-reference/        Integration documentation (gitignored)
+scripts/
+├─ parse_vendor_email.py            Standalone parser (for local testing)
+├─ format_playbook_export.py        Format SOAR playbook JSON exports
+└─ soar_actions/
+  ├─ parse_email_action.py          Custom action: Parse Email
+  └─ resolve_environment_action.py  Custom action: Resolve Environment
+
+config/
+└─ fqid_env_map.example.json        Sample FQID-to-environment mapping
+
+tests/
+├─ test_parser.py                   Unit tests
+└─ fixtures/                        Sample email bodies for testing
+
+playbooks/
+└─ M2S Testing/M2S Email Triage/    Custom playbook
+
+PIPELINE_SETUP.md                   End-to-end pipeline setup guide
 ```
+
+## Quick Start
+
+```bash
+# Create local FQID mapping config
+cp config/fqid_env_map.example.json config/fqid_env_map.json
+
+# Install packages and run tests
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python -m pytest tests/ -v
+```
+
+For SOAR deployment, follow **[PIPELINE_SETUP.md](PIPELINE_SETUP.md)**.
 
 ## Usage
 
-### Parse a vendor email body
-
 ```bash
+# Parse a vendor email body locally
 python scripts/parse_vendor_email.py < tests/fixtures/email_happy_path.txt
-```
 
-### Run with a custom FQID map
-
-```bash
+# Parse with FQID environment resolution
 python scripts/parse_vendor_email.py --fqid-map config/fqid_env_map.json < email.txt
+
+# Format a SOAR playbook export (for version control)
+python scripts/format_playbook_export.py reference/exports/export.json playbooks/output.json
 ```
 
-## Security
+## Notes
 
-- All credentials live in `.env` (gitignored)
-- No secrets are committed to this repo
-- Sample data uses RFC 5737 IPs and example.com domains only
+- All credentials are configured directly on SOAR (see PIPELINE_SETUP.md)
+- Sample data uses RFC 5737 IPs (203.0.113.x, 198.51.100.x) and example.com domains
+- Runtime config (`config/fqid_env_map.json`) is gitignored; may contain sensitive FQID mappings
