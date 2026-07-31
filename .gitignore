@@ -22,5 +22,8 @@ CLAUDE.md
 .DS_Store
 Thumbs.db
 
+# Playbook exports
+playbooks/**/*.json
+
 # Resources
 reference/*
