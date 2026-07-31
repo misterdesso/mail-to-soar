@@ -35,7 +35,7 @@ class TestHappyPath:
         assert self.result["parse_success"] is True
 
     def test_fqid_extracted(self):
-        assert self.result["fqid"] == "MOH.HQ.MAIN.PROJ001"
+        assert self.result["fqid"] == "ACME.HQ.IT.PROJ001"
 
     def test_severity(self):
         assert self.result["severity"] == "High"
@@ -86,7 +86,7 @@ class TestWrappedHash:
         assert self.result["parse_success"] is True
 
     def test_fqid(self):
-        assert self.result["fqid"] == "MHA.SPF.CID.PROJ042"
+        assert self.result["fqid"] == "GLOBEX.NYC.SEC.PROJ042"
 
     def test_severity_critical(self):
         assert self.result["severity"] == "Critical"
@@ -182,19 +182,19 @@ class TestEnvironmentResolver:
         self.fqid_map = load_fqid_map()
 
     def test_known_fqid(self):
-        assert resolve_environment("MOH.HQ.MAIN.PROJ001", self.fqid_map) == "MOH-Production"
+        assert resolve_environment("ACME.HQ.IT.PROJ001", self.fqid_map) == "DEV_ACME"
 
     def test_another_known_fqid(self):
-        assert resolve_environment("GovTech.CSG.CDOI.GCSOC", self.fqid_map) == "GovTech-GCSOC"
+        assert resolve_environment("INITECH.HQ.INFRA.PROJ010", self.fqid_map) == "DEV_INITECH"
 
     def test_unknown_fqid(self):
-        assert resolve_environment("UNKNOWN.AGENCY.SUB.PROJ999", self.fqid_map) == "Vendor-Unmapped"
+        assert resolve_environment("UNKNOWN.AGENCY.SUB.PROJ999", self.fqid_map) == "UNMAPPED"
 
     def test_none_fqid(self):
-        assert resolve_environment(None, self.fqid_map) == "Vendor-Unmapped"
+        assert resolve_environment(None, self.fqid_map) == "UNMAPPED"
 
     def test_empty_string_fqid(self):
-        assert resolve_environment("", self.fqid_map) == "Vendor-Unmapped"
+        assert resolve_environment("", self.fqid_map) == "UNMAPPED"
 
 
 class TestNormalizeBody:

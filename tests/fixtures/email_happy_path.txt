@@ -1,4 +1,4 @@
-FQID: MOH.HQ.MAIN.PROJ001
+FQID: ACME.HQ.IT.PROJ001
 Severity: High
 Alert Title: Suspicious Outbound C2 Traffic
 
