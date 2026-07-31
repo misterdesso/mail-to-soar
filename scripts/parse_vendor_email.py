@@ -94,7 +94,12 @@ def extract_fqid(body: str) -> str | None:
 
 def extract_severity(body: str) -> str | None:
     match = SEVERITY_PATTERN.search(body)
-    return match.group(1) if match else None
+    if not match:
+        return None
+    severity = match.group(1)
+    if severity.lower() == "informational":
+        return "Informative"
+    return severity.capitalize()
 
 
 def extract_alert_title(body: str) -> str | None:
@@ -212,8 +217,8 @@ def parse_vendor_email(raw_body: str) -> dict:
 
 def resolve_environment(fqid: str | None, fqid_map: dict[str, str]) -> str:
     if not fqid:
-        return "Vendor-Unmapped"
-    return fqid_map.get(fqid, "Vendor-Unmapped")
+        return "UNMAPPED"
+    return fqid_map.get(fqid, "UNMAPPED")
 
 
 def main():
