@@ -17,6 +17,7 @@ venv/
 .idea/
 .claude/
 CLAUDE.md
+AGENTS.md
 
 # OS
 .DS_Store
